@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brasa Burger — Hamburgueria artesanal</title>
+<meta name="description" content="Brasa Burger: hambúrguer artesanal na chapa, queijo derretendo e delivery quentinho no seu bairro.">
+<style>
+@font-face{font-family:'Archivo';src:url(assets/fonts/Archivo-Variable.ttf) format('truetype-variations');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:'Geist';src:url(assets/fonts/Geist-Variable.ttf) format('truetype-variations');font-weight:100 900;font-display:swap}
+:root{--bg:#0A0605;--sf:#17120E;--tx:#F6EAD8;--tx2:#B3A494;--or:#FF6A13;--ye:#FFC727}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:400 16px/1.55 Geist,system-ui,sans-serif;}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.disp{font-family:Archivo,'Arial Narrow',Impact,sans-serif;font-stretch:68%;font-variation-settings:'wdth' 68;font-weight:850;text-transform:uppercase;line-height:.95;letter-spacing:.005em}
+em{font-style:normal;color:var(--or)}
+.tag{display:inline-block;color:var(--ye);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.btn{display:inline-block;background:var(--or);color:#0A0605;font-weight:600;padding:14px 24px;border-radius:999px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:none;color:var(--tx);border:1.5px solid #ffffff40}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px 4vw;transition:background .3s}
+nav.solid{background:#0A0605ee;backdrop-filter:blur(10px)}
+.logo{font-size:22px}.logo b{color:var(--or);font-weight:850}
+nav ul{display:flex;gap:28px;list-style:none;font-size:15px;color:var(--tx2)}nav ul a:hover{color:var(--tx)}
+nav .btn{padding:10px 20px;font-size:14px}
+/* hero */
+#topo{height:500vh;position:relative}
+.stage{position:fixed;left:0;right:0;top:0;height:100vh;height:100svh;overflow:hidden;z-index:1;background:var(--bg)}
+.vid{position:absolute;inset:0;background:url(assets/poster.jpg) center/cover no-repeat;transform:translateX(13vw);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26%);mask-image:linear-gradient(90deg,transparent 0,#000 26%)}
+.vid video,.vid img,.vid canvas{width:100%;height:100%;object-fit:cover}.vid canvas{display:block}
+.intro{position:absolute;left:4vw;top:50%;transform:translateY(-50%);max-width:520px;will-change:opacity}
+.intro h1{font-size:clamp(56px,8.5vw,128px);margin:18px 0 22px}.intro h1 span{display:block}
+.intro p{color:var(--tx2);font-size:19px;max-width:440px;margin-bottom:30px}.intro .btns{display:flex;gap:12px;flex-wrap:wrap}
+.cap{position:absolute;left:4vw;bottom:7vh;width:min(440px,84vw);pointer-events:none}
+.ticks{display:flex;gap:6px;margin-bottom:16px}.ticks i{width:34px;height:4px;border-radius:2px;background:#ffffff25;transition:background .3s}.ticks i.on{background:var(--ye)}
+.c{position:absolute;left:0;bottom:0;width:100%;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s;pointer-events:none}
+.c.on{opacity:1;transform:none;pointer-events:auto}
+.c small{color:var(--ye);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+.c h3{font-size:30px;margin:6px 0}.c p{color:var(--tx2)}.c .price{color:var(--ye);font-size:32px;font-family:Archivo;font-stretch:68%;font-weight:850;margin:2px 0 14px}
+.capbox{position:relative;height:205px}
+.ttl-m{display:none}
+/* strip */
+.strip,section,footer{position:relative;z-index:2;background:var(--bg)}
+.strip{background:var(--ye);overflow-x:clip;color:#0A0605;transform:rotate(-1.6deg) scale(1.03);padding:16px 0;overflow:hidden;white-space:nowrap;margin:40px 0 20px;position:relative;z-index:2}
+.strip div{display:inline-block;animation:run 28s linear infinite;font:850 22px Archivo;font-stretch:68%;text-transform:uppercase}.strip span{margin:0 22px}
+@keyframes run{to{transform:translateX(-50%)}}
+section.pad{padding:110px 4vw;max-width:1280px;margin:auto}
+.head h2{font-size:clamp(34px,4.6vw,64px);margin:10px 0 16px}.head p{color:var(--tx2);max-width:560px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:50px}
+.card{background:var(--sf);border-radius:20px;padding:28px;position:relative;border:1px solid #ffffff0d}
+.card h3{font-size:24px;margin:14px 0 8px}.card .p{position:absolute;right:26px;top:24px;color:var(--ye);font:850 22px Archivo;font-stretch:68%}
+.card p{color:var(--tx2);font-size:15px}.sel{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--ye);color:#0A0605;padding:4px 10px;border-radius:99px;min-height:24px}.sel.hot{background:var(--or)}.card .sp{height:24px}
+.deliv{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.step{display:flex;gap:20px;margin:30px 0}.step b{font:850 32px Archivo;font-stretch:68%;color:var(--or);line-height:1}.step h3{font-size:22px;margin-bottom:4px}.step p{color:var(--tx2)}
+.deliv video{width:100%;border-radius:24px;aspect-ratio:4/5;object-fit:cover;background:var(--sf)}
+/* gallery */
+#galeria{position:relative}.gstick{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}
+.track{display:flex;gap:22px;padding:0 4vw;will-change:transform}
+.track>*{flex:none;height:min(78vh,720px);aspect-ratio:9/16;border-radius:20px;object-fit:cover}
+.gt,.gend{background:var(--sf);padding:34px;display:flex;flex-direction:column;justify-content:center;gap:16px;align-items:flex-start}
+.gt h2,.gend h2{font-size:44px}.gt p{color:var(--tx2)}.gend{background:var(--or);color:#0A0605}.gend h2{font-size:52px}.gend .btn{background:#0A0605;color:var(--tx)}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:50px}
+.stars{color:var(--ye);letter-spacing:3px}.card blockquote{margin:14px 0 22px;font-size:17px}
+.who{display:flex;gap:12px;align-items:center;font-size:14px;color:var(--tx2)}.who i{width:40px;height:40px;border-radius:50%;background:var(--or);color:#0A0605;display:grid;place-items:center;font:850 18px Archivo;font-style:normal}.who b{display:block;color:var(--tx)}
+.hungry{text-align:center;padding:120px 4vw}.hungry h2{font-size:clamp(40px,6.5vw,92px);margin-bottom:30px}
+footer{background:var(--sf);padding:70px 4vw 30px}.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;max-width:1280px;margin:auto}
+footer h4{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ye);margin-bottom:12px}footer p,footer li{color:var(--tx2);font-size:15px;list-style:none}
+.copy{max-width:1280px;margin:50px auto 0;color:var(--tx2);font-size:13px;border-top:1px solid #ffffff14;padding-top:20px}
+.wa{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 24px #0008;opacity:0;pointer-events:none;transform:scale(.8);transition:.3s}.wa.show{opacity:1;pointer-events:auto;transform:none}
+.wa svg{width:30px;fill:#fff}
+@media(max-width:820px){
+ nav ul{display:none}
+ .vid{transform:none;-webkit-mask-image:none;mask-image:none;inset:18vh 0 22vh}
+ .intro{top:10vh;transform:none;left:5vw;right:5vw}.intro h1,.intro p,.intro .btns{display:none}
+ .intro .tag{font-size:12px}.ttl-m{display:block;font-size:40px;margin-top:8px}
+ .cap{left:5vw;bottom:5vh}.c h3{font-size:26px}.capbox{height:185px}
+ .grid,.tgrid{grid-template-columns:1fr}.deliv{grid-template-columns:1fr;gap:30px}.fg{grid-template-columns:1fr 1fr}
+ section.pad{padding:70px 5vw}.gt h2{font-size:36px}.gend h2{font-size:42px}
+}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+</style></head><body>
+<nav id="nav"><a href="#topo" class="logo disp">BRASA<b>BURGER</b></a>
+<ul><li><a href="#cardapio">Cardápio</a></li><li><a href="#delivery">Delivery</a></li><li><a href="#galeria">Galeria</a></li><li><a href="#depoimentos">Clientes</a></li><li><a href="#contato">Contato</a></li></ul>
+<a class="btn wa-link" data-msg="Oi! Quero fazer um pedido.">Pedir agora</a></nav>
+
+<header id="topo"><div class="stage">
+ <div class="vid"><canvas id="vcanvas" aria-label="Montagem do cheeseburger"></canvas><img id="still" src="assets/final.jpg" alt="Cheeseburger montado" hidden></div>
+ <div class="intro" id="intro"><span class="tag">Hamburgueria artesanal de bairro</span>
+  <h1><span>Brasa</span><span style="color:var(--or)">Burger</span></h1><div class="disp ttl-m">Brasa <em>Burger</em></div>
+  <p>Blend fresco, selado na chapa quente e coberto de queijo derretendo. Do nosso fogo direto pra sua casa.</p>
+  <div class="btns"><a class="btn wa-link" data-msg="Oi! Quero pedir um Brasa Burger.">Peça agora no WhatsApp</a><a class="btn ghost" href="#cardapio">Ver cardápio</a></div></div>
+ <div class="cap" id="cap"><div class="ticks" id="ticks"></div><div class="capbox" id="capbox"></div></div>
+</div></header>
+
+<div class="strip"><div id="strip"></div></div>
+
+<section class="pad" id="cardapio"><div class="head rv"><span class="tag">Cardápio</span><h2>Montado <em>camada</em> por camada</h2><p>Carne moída todo dia, pão brioche selado na manteiga e molhos feitos aqui. São seis lanches e nenhum atalho.</p></div>
+<div class="grid" id="menu"></div></section>
+
+<section class="pad" id="delivery"><div class="deliv"><div class="rv"><span class="tag">Delivery</span><h2 class="disp" style="font-size:clamp(34px,4.2vw,56px);margin:10px 0 20px">Chega <em>quente</em>, do jeito que saiu da chapa</h2>
+<div class="step"><b>01</b><div><h3>Chama no WhatsApp</h3><p>Fale com a gente, escolha seus lanches e mande o endereço. Respondemos rapidinho.</p></div></div>
+<div class="step"><b>02</b><div><h3>A gente bota na brasa</h3><p>Seu pedido vai pra chapa na hora. Nada fica esperando pronto no balcão.</p></div></div>
+<div class="step"><b>03</b><div><h3>Abre e aproveita</h3><p>Entregamos em embalagem térmica, em até 40 minutos no bairro e arredores.</p></div></div>
+<a class="btn wa-link" data-msg="Oi! Quero pedir delivery.">Pedir delivery</a></div>
+<video class="rv" id="dv" src="assets/delivery-caixa.mp4" poster="assets/delivery-poster.jpg" muted loop playsinline preload="metadata"></video></div></section>
+
+<section id="galeria"><div class="gstick"><div class="track" id="track">
+ <div class="gt"><span class="tag">Galeria</span><h2>Direto da <em>chapa</em></h2><p>Fumaça, queijo escorrendo e pão tostado. Cada foto aqui é um motivo pra pedir hoje.</p></div>
+ <div class="gend"><h2>Deu vontade?</h2><a class="btn wa-link" data-msg="Oi! Deu vontade, quero pedir.">Peça agora no WhatsApp</a></div>
+</div></div></section>
+
+<section class="pad" id="depoimentos"><div class="head rv"><span class="tag">Quem já provou</span><h2>O bairro <em>aprovou</em></h2></div><div class="tgrid" id="tgrid"></div></section>
+<section class="hungry rv" id="fome"><h2>Bateu a <em>fome?</em></h2><a class="btn wa-link" data-msg="Oi! Bateu a fome, quero pedir.">Peça agora no WhatsApp</a></section>
+
+<footer id="contato"><div class="fg">
+<div><a href="#topo" class="logo disp">BRASA<b>BURGER</b></a><p style="margin-top:12px">Hamburgueria artesanal de bairro. Carne fresca, fogo alto e queijo à vontade.</p></div>
+<div><h4>Endereço</h4><p>Rua das Brasas, 245<br>Vila Aurora — São Paulo/SP<br>CEP 04000-000</p></div>
+<div><h4>Horário</h4><ul><li>Ter a Qui: 18h às 23h</li><li>Sex e Sáb: 18h à 0h</li><li>Dom: 18h às 22h30</li><li>Seg: fechado</li></ul></div>
+<div><h4>WhatsApp</h4><p><a class="wa-link" data-msg="Oi! Tudo bem?" style="cursor:pointer">(11) 99999-9999</a><br>Pedidos e delivery</p></div></div>
+<div class="copy">© 2026 Brasa Burger. Todos os direitos reservados.</div></footer>
+<a class="wa wa-link" id="fab" data-msg="Oi! Quero fazer um pedido." aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-1.9a12.5 12.5 0 0 0 5.6 1.4C23 28.5 28.6 23 28.6 16S23 3 16 3zm6.2 17.6c-.3.8-1.6 1.5-2.2 1.5-.6.1-1.2.3-4-.8-3.4-1.4-5.5-4.9-5.7-5.1-.2-.2-1.4-1.9-1.4-3.600s.9-2.5 1.2-2.9c.3-.3.7-.4.900-.4h.7c.2 0 .5-.1.8.6l1 2.500c.1.200.1.4 0 .6l-.5.700c-.2.2-.3.400-.1.700.2.3.9 1.5 2 2.400 1.4 1.200 2.500 1.6 2.900 1.800.3.200.5.100.7-.1l.9-1.1c.2-.3.4-.2.700-.1l2.300 1.100c.3.200.5.200.6.400.1.100.1.800-.2 1.600z"/></svg></a>
+<script>
+const WHATSAPP="5511999999999";
+document.querySelectorAll(".wa-link").forEach(a=>{a.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(a.dataset.msg)}`;a.target="_blank";a.rel="noopener"});
+const $=s=>document.querySelector(s),clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+// content
+$("#strip").innerHTML=("Blend 160g|Pão brioche da casa|Cheddar derretendo|Feito na hora|Delivery quentinho".split("|").map(t=>`<span>${t}</span><span>✦</span>`).join("")).repeat(4);
+const M=[["Brasa Clássico",32,"Blend 160g, cheddar inglês, alface, tomate, cebola roxa e maionese da casa no brioche.","Mais pedido"],["Cheddar Lava",36,"Blend 160g afogado em cheddar cremoso, cebola caramelizada e bacon crocante."],["Duplo Smash",39,"Dois smash de 90g com borda crocante, queijo prato dobrado, picles e molho especial."],["Fogo de Chão",41,"Blend 180g, provolone maçaricado, pimenta biquinho, rúcula e maionese defumada."],["Chama Jalapeño",38,"Blend 160g, pepper jack, jalapeño fresco, cebola crispy e molho chipotle.","Picante"],["Brasa Veggie",34,"Burger de grão-de-bico e cogumelos, queijo coalho grelhado, tomate confit e pesto."]];
+$("#menu").innerHTML=M.map(m=>`<div class="card rv">${m[3]?`<span class="sel ${m[3]=="Picante"?"hot":""}">${m[3]}</span>`:'<div class="sp"></div>'}<span class="p">R$${m[1]}</span><h3>${m[0]}</h3><p>${m[2]}</p></div>`).join("");
+const T=[["Mariana S.","Cliente desde 2024","O Cheddar Lava chegou ainda escorrendo queijo. Já pedi três vezes na mesma semana e não me arrependo."],["Rafael T.","Pede toda sexta","Melhor smash da região, sem exagero. A borda crocante faz toda a diferença e o delivery é rápido de verdade."],["Juliana P.","Moradora do bairro","Sou vegetariana e o Brasa Veggie é o primeiro burger sem carne que me deixou satisfeita de verdade."]];
+$("#tgrid").innerHTML=T.map(t=>`<div class="card rv"><div class="stars">★★★★★</div><blockquote>“${t[2]}”</blockquote><div class="who"><i>${t[0][0]}</i><div><b>${t[0]}</b>${t[1]}</div></div></div>`).join("");
+const gt=$("#track"),end=gt.querySelector(".gend");
+for(let i=1;i<=6;i++){const im=new Image();im.src=`assets/anuncio-0${i}.jpg`;im.alt="Brasa Burger na chapa";im.loading="lazy";gt.insertBefore(im,end)}
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+// delivery video
+const dv=$("#dv");
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)dv.play().catch(()=>{});else dv.pause()}),{threshold:.25}).observe(dv);
+// captions
+const L=[["Pão brioche","Selado na manteiga, a base de tudo.",.2],["Alface","Crocante e lavada na hora.",1.4],["Blend 160g","Carne fresca, selada na chapa quente.",2.0],["Cheddar","Derretendo por cima, do jeito certo.",3.2],["Tomate","Fatia fresca, madura e suculenta.",3.9],["Cebola","Roxa, fininha e com sabor.",4.6],["Pão com gergelim","A tampa que fecha a montagem.",5.0]];
+const FINAL_T=5.4;
+$("#ticks").innerHTML=L.map(()=>"<i></i>").join("");
+$("#capbox").innerHTML=L.map((l,i)=>`<div class="c"><small>Camada ${i+1} de 7</small><h3>${l[0]}</h3><p>${l[1]}</p></div>`).join("")+`<div class="c"><small>Mais pedido</small><h3>Brasa Clássico</h3><div class="price">R$ 32</div><a class="btn wa-link" data-msg="Oi! Quero pedir um Brasa Clássico.">Peça agora no WhatsApp</a></div>`;
+document.querySelectorAll("#capbox .wa-link").forEach(a=>{a.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(a.dataset.msg)}`;a.target="_blank"});
+const cs=[...document.querySelectorAll("#capbox .c")],tk=[...document.querySelectorAll("#ticks i")];
+let shown=-2;
+function caption(t){let k=-1;L.forEach((l,i)=>{if(t>=l[2])k=i});if(t>=FINAL_T)k=7;
+ if(k===shown)return;shown=k;$('#cap').style.opacity=k<0?0:1;cs.forEach((c,i)=>c.classList.toggle("on",i===k));tk.forEach((x,i)=>x.classList.toggle("on",i<=Math.min(k,6)&&k>=0))}
+// hero: sequência de frames ligada ao scroll (sem depender de seek de vídeo)
+const still=$("#still"),hero=$("#topo"),stage=document.querySelector(".stage"),intro=$("#intro"),nav=$("#nav"),fab=$("#fab"),cv=$("#vcanvas"),ctx=cv.getContext("2d");
+const reduce=false; // animação sempre ativa: é o efeito principal do hero
+let dur=6,target=0,cur=0;
+// progresso 0..1 calculado pela posição real da seção de 500vh (faixa rolável = altura − viewport)
+function prog(){const range=hero.offsetHeight-innerHeight;return range>0?clamp((-hero.getBoundingClientRect().top)/range):0}
+if(reduce){cv.hidden=true;still.hidden=false;$("#cap").style.display="none"}
+else{
+ const prefix=matchMedia("(max-width:820px)").matches?"m":"d",COUNT=72,frames=[];
+ let drawn=-1;
+ for(let i=1;i<=COUNT;i++){const im=new Image();im.src=`assets/frames/${prefix}-${String(i).padStart(3,"0")}.webp`;frames.push(im)}
+ function draw(idx){
+  let im=frames[idx];
+  if(!im||!im.complete||!im.naturalWidth){for(let d=1;d<COUNT;d++){const a=frames[idx-d],b=frames[idx+d];if(a&&a.complete&&a.naturalWidth){im=a;break}if(b&&b.complete&&b.naturalWidth){im=b;break}}}
+  if(!im||!im.naturalWidth)return;
+  const box=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.5);
+  const W=Math.round(box.width*dpr),H=Math.round(box.height*dpr);
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;drawn=-1}
+  if(idx===drawn)return;drawn=idx;
+  const scale=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*scale,h=im.naturalHeight*scale;
+  ctx.drawImage(im,(W-w)/2,(H-h)/2,w,h);
+ }
+ frames[0].addEventListener("load",()=>draw(0));
+ (function loop(){const hr=hero.getBoundingClientRect();stage.style.transform=`translateY(${Math.min(0,hr.bottom-innerHeight)}px)`;stage.style.visibility=hr.bottom<=0?"hidden":"visible";target=prog()*(dur-.05);cur+=(target-cur)*.18;if(Math.abs(target-cur)<.001)cur=target;
+  draw(Math.round(cur/(dur-.05)*(COUNT-1)));caption(cur);requestAnimationFrame(loop)})();
+}
+addEventListener("scroll",()=>{const vh=innerHeight,y=scrollY,range=Math.max(hero.offsetHeight-vh,1);
+ intro.style.opacity=clamp(1-y/(.15*range));intro.style.pointerEvents=y>range*.15?"none":"auto";
+ nav.classList.toggle("solid",y>range);fab.classList.toggle("show",y>range);
+ const g=$("#galeria");const w=gt.scrollWidth-innerWidth;g.style.height=(w+innerHeight)+"px";
+ const r=g.getBoundingClientRect();gt.style.transform=`translateX(${-clamp(-r.top/(g.offsetHeight-innerHeight))*w}px)`},{passive:true});
+addEventListener("resize",()=>dispatchEvent(new Event("scroll")));addEventListener("load",()=>dispatchEvent(new Event("scroll")));dispatchEvent(new Event("scroll"));
+</script></body></html>
